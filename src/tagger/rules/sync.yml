@@ -1,0 +1,20 @@
+key: sync
+name: Sync Tagger
+summary: Identifies data synchronization endpoints
+order: 710
+tag:
+  tagger: Sync
+  description: Data synchronization endpoint; review bulk disclosure, authorization and destructive overwrites.
+match:
+  all:
+    - protocol: http
+    - path_segment: [sync, resync]
+examples:
+  match:
+    - { url: /api/sync }
+    - { method: POST, url: /svc/sync }
+    - { method: PATCH, url: /sync-media }
+  no_match:
+    - { url: /async }
+    - { url: /api/users }
+    - { url: /sync, protocol: cli }
