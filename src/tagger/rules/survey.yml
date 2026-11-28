@@ -1,0 +1,23 @@
+key: survey
+name: Survey Tagger
+summary: Identifies survey and poll endpoints
+order: 640
+tag:
+  tagger: Survey
+  description: Survey endpoint; review duplicate responses, anonymity and access to private results.
+match:
+  any:
+    - path_segment: [survey, surveys, questionnaire]
+    - all:
+        - path_segment: [poll, polls]
+        - not:
+            path_segment: [events, updates, queue, stream]
+examples:
+  match:
+    - { method: POST, url: "/surveys/{id}/answers" }
+    - { url: /poll }
+    - { url: /questionnaire }
+  no_match:
+    - { url: /events/poll }
+    - { url: /longpoll }
+    - { url: /votes }
