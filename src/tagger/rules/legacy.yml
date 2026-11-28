@@ -1,0 +1,20 @@
+key: legacy
+name: Legacy Tagger
+summary: Identifies legacy and deprecated HTTP API endpoints
+order: 400
+tag:
+  tagger: Legacy
+  description: Legacy endpoint; review weaker authentication or validation than the replacement API.
+match:
+  all:
+    - protocol: http
+    - path_segment: [legacy, deprecated]
+examples:
+  match:
+    - { url: /legacy }
+    - { method: DELETE, url: /legacy/ping }
+    - { url: /Deprecated/Index }
+  no_match:
+    - { url: /api/v1/users }
+    - { url: /legacyware }
+    - { url: /legacy, protocol: cli }
