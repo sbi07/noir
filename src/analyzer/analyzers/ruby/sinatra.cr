@@ -28,6 +28,7 @@ module Analyzer::Ruby
         end
         active_route_endpoints = [] of Endpoint
         active_route_depth = nil.as(Int32?)
+        json_body_aliases = Set(String).new
         prefix_stack = [] of NamedTuple(depth: Int32, path: String)
         mount_prefix = ""
         depth = 0
@@ -55,6 +56,7 @@ module Analyzer::Ruby
 
           route_endpoints = line_to_endpoints(stripped)
           unless route_endpoints.empty?
+            json_body_aliases.clear
             route_endpoints.each do |endpoint|
               endpoint.url = sinatra_prefixed_path(prefix_stack, endpoint.url, mount_prefix)
               details = Details.new(PathInfo.new(path, index + 1))
@@ -72,7 +74,20 @@ module Analyzer::Ruby
             end
           end
 
-          line_to_params(param_lines[index].lstrip).each do |param|
+          param_line = param_lines[index].lstrip
+          if (route_depth = active_route_depth) && depth >= route_depth
+            if assignment = param_line.match(/\b([A-Za-z_]\w*)\s*=\s*JSON\.parse\(\s*request\.body\.read\s*\)/)
+              json_body_aliases << assignment[1]
+            end
+          end
+          params = line_to_params(param_line)
+          unless json_body_aliases.empty?
+            param_line.scan(/\b([A-Za-z_]\w*)\s*(?:\[\s*['"]([^'"]+)['"]\s*\]|\.fetch\(\s*['"]([^'"]+)['"])/) do |read|
+              next unless json_body_aliases.includes?(read[1])
+              params << Param.new((read[2]? || read[3]).to_s, "", "json")
+            end
+          end
+          params.each do |param|
             target_endpoints = if route_endpoints.empty?
                                  if (route_depth = active_route_depth) && !active_route_endpoints.empty? && depth >= route_depth
                                    active_route_endpoints
@@ -95,6 +110,7 @@ module Analyzer::Ruby
           if (route_depth = active_route_depth) && depth < route_depth
             active_route_endpoints = [] of Endpoint
             active_route_depth = nil
+            json_body_aliases.clear
           end
         end
       end

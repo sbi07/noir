@@ -1,0 +1,10 @@
+fixture: fixtures/ruby/sinatra_json_body/
+counts: {techs: 1, endpoints: 2}
+endpoints:
+  - url: "/webhook"
+    method: "POST"
+    params:
+      - {name: "secret", type: "json"}
+      - {name: "orderId", type: "json"}
+  - url: "/health"
+    method: "GET"
