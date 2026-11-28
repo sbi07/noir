@@ -46,7 +46,7 @@ inputs:
     required: false
     default: ""
   include_path:
-    description: Include file path in the result (equivalent to --include-path)
+    description: Add source file paths to plain output; JSON always has them (equivalent to --include path)
     required: false
     default: "false"
   verbose:
