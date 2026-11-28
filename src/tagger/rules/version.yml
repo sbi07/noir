@@ -1,0 +1,26 @@
+key: version
+name: Version Tagger
+summary: Identifies version and build information endpoints
+order: 490
+tag:
+  tagger: Version
+  description: Version information endpoint; review disclosure of framework or library versions with known vulnerabilities.
+match:
+  any:
+    - path_segment: [version, versions, buildinfo]
+    - all:
+        - path_segment: info
+        - not:
+            path_segment: [user, users, profile, profiles, account, accounts,
+                           product, products, team, teams]
+examples:
+  match:
+    - { url: /version }
+    - { url: /info }
+    - { url: /api/info }
+    - { url: /actuator/info }
+  no_match:
+    - { url: /api/v1/users }
+    - { url: /api/users/42/info }
+    - { url: /user/info }
+    - { url: /products/42/info }
