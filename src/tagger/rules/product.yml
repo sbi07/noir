@@ -1,0 +1,21 @@
+key: product
+name: Product Tagger
+summary: Identifies product and catalog endpoints
+order: 520
+tag:
+  tagger: Product
+  description: Product endpoint; review price and stock tampering and access to hidden or discontinued products.
+match:
+  all:
+    - path_segment: [product, products, goods, catalog]
+    - not:
+        url_contains: [/v2/_catalog]
+examples:
+  match:
+    - { url: /products }
+    - { method: POST, url: /goods/view }
+    - { url: /catalog }
+  no_match:
+    - { url: /v2/_catalog }
+    - { url: /api/items }
+    - { url: /productivity/tips }
