@@ -1,0 +1,20 @@
+key: location
+name: Location Tagger
+summary: Identifies location and geolocation endpoints
+order: 600
+tag:
+  tagger: Location
+  description: Location endpoint; review access to other users' positions and excessive coordinate precision.
+match:
+  all:
+    - protocol: http
+    - path_segment: [location, locations, geo, geolocation, nearby]
+examples:
+  match:
+    - { url: /geo }
+    - { url: /nearby }
+    - { method: POST, url: /geolocation }
+  no_match:
+    - { url: /geography }
+    - { url: /api/users }
+    - { url: /geo, protocol: cli }
