@@ -1,0 +1,25 @@
+key: reaction
+name: Reaction Tagger
+summary: Identifies like, vote, follow and bookmark endpoints
+order: 430
+tag:
+  tagger: Reaction
+  description: User reaction endpoint; review duplicate or concurrent actions, vote limits and acting on another user's behalf.
+match:
+  any:
+    - path_segment: [like, likes, unlike, vote, votes, favorite, favorites,
+                     bookmark, bookmarks, wishlist, unfollow]
+    - all:
+        - path_segment: follow
+        - not:
+            url_contains: [/follow-up, /follow_up]
+examples:
+  match:
+    - { method: POST, url: /posts/42/like }
+    - { url: /votes }
+    - { method: POST, url: /users/42/follow }
+    - { url: /wishlist }
+  no_match:
+    - { url: /api/follow-up/tasks }
+    - { url: /bookmarklet }
+    - { url: /products }
