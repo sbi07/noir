@@ -1,0 +1,22 @@
+key: stream
+name: Stream Tagger
+summary: Identifies HTTP streaming and server-sent event endpoints
+order: 480
+tag:
+  tagger: Stream
+  description: Streaming endpoint; review connection limits and access after logout or permission revocation.
+match:
+  all:
+    - protocol: http
+    - path_segment: [stream, streams, sse, eventstream]
+    - not:
+        path_extension: [css, js, mjs, map, png, jpg, jpeg, gif, svg, ico, webp]
+examples:
+  match:
+    - { url: /stream }
+    - { url: /events/sse }
+    - { url: /stream-bytes }
+  no_match:
+    - { url: /stream, protocol: ws }
+    - { url: /upstream }
+    - { url: /static/stream.js }
