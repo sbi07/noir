@@ -1,0 +1,24 @@
+key: inventory
+name: Inventory Tagger
+summary: Identifies inventory, stock and warehouse endpoints
+order: 680
+tag:
+  tagger: Inventory
+  description: Inventory endpoint; review stock quantity tampering, concurrent updates and access to another warehouse.
+match:
+  any:
+    - path_segment: [inventory, warehouse, warehouses]
+    - all:
+        - path_segment: [stock, stocks]
+        - path_segment: [item, items, product, products, goods, size, sizes,
+                         warehouse, warehouses]
+examples:
+  match:
+    - { url: /inventory }
+    - { method: PATCH, url: "/api/v2/items/{id}/stock" }
+    - { url: "/sizes/{size_id}/stocks" }
+    - { method: POST, url: "/warehouse/{id}" }
+  no_match:
+    - { url: /stocks/AAPL }
+    - { url: /store }
+    - { url: /api/items }
