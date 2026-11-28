@@ -25,6 +25,10 @@ inputs:
     description: Specify the technologies to use (equivalent to -t/--techs)
     required: false
     default: ""
+  only_techs:
+    description: Restrict auto-detection to these technologies (equivalent to --only-techs)
+    required: false
+    default: ""
   exclude_techs:
     description: Specify the technologies to be excluded (equivalent to --exclude-techs)
     required: false
@@ -43,6 +47,14 @@ inputs:
     default: "false"
   use_taggers:
     description: Activates specific taggers (equivalent to --use-taggers)
+    required: false
+    default: ""
+  tagger_rules:
+    description: Load custom YAML tag rules from a file or directory (equivalent to --tagger-rules)
+    required: false
+    default: ""
+  exclude_path:
+    description: Exclude matching files from the scan (equivalent to --exclude-path)
     required: false
     default: ""
   include_path:
@@ -221,11 +233,14 @@ runs:
           -e INPUT_FORMAT="${{ inputs.format }}" \
           -e INPUT_OUTPUT_FILE="${{ inputs.output_file }}" \
           -e INPUT_TECHS="${{ inputs.techs }}" \
+          -e INPUT_ONLY_TECHS="${{ inputs.only_techs }}" \
           -e INPUT_EXCLUDE_TECHS="${{ inputs.exclude_techs }}" \
           -e INPUT_PASSIVE_SCAN="${{ inputs.passive_scan }}" \
           -e INPUT_PASSIVE_SCAN_SEVERITY="${{ inputs.passive_scan_severity }}" \
           -e INPUT_USE_ALL_TAGGERS="${{ inputs.use_all_taggers }}" \
           -e INPUT_USE_TAGGERS="${{ inputs.use_taggers }}" \
+          -e INPUT_TAGGER_RULES="${{ inputs.tagger_rules }}" \
+          -e INPUT_EXCLUDE_PATH="${{ inputs.exclude_path }}" \
           -e INPUT_INCLUDE_PATH="${{ inputs.include_path }}" \
           -e INPUT_VERBOSE="${{ inputs.verbose }}" \
           -e INPUT_DEBUG="${{ inputs.debug }}" \

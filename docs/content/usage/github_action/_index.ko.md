@@ -43,12 +43,15 @@ jobs:
 | `url` | 엔드포인트의 기준 URL (`-u/--url`) | 아니오 | `` |
 | `format` | 출력 형식 (`plain`, `yaml`, `json`, `jsonl`, `markdown-table`, `curl`, `httpie`, `oas2`, `oas3` 등) | 아니오 | `json` |
 | `output_file` | 결과를 파일로 저장 (`-o/--output`) | 아니오 | `` |
-| `techs` | 추가할 기술 지정 (`-t/--techs`) | 아니오 | `` |
+| `techs` | 자동 탐지 결과에 기술 추가 (`-t/--techs`) | 아니오 | `` |
+| `only_techs` | 자동 탐지를 지정한 기술로 제한 (`--only-techs`). `techs`와 달리 다른 탐지기를 제외 | 아니오 | `` |
 | `exclude_techs` | 제외할 기술 지정 (`--exclude-techs`) | 아니오 | `` |
+| `exclude_path` | 일치하는 파일이나 디렉터리 제외 (`--exclude-path`) | 아니오 | `` |
 | `passive_scan` | 패시브 보안 스캔 켜기 (`-P/--passive-scan`) | 아니오 | `false` |
 | `passive_scan_severity` | 패시브 스캔 최소 심각도 (`critical`, `high`, `medium`, `low`) | 아니오 | `high` |
 | `use_all_taggers` | 모든 태거 활성화 (`-T/--use-all-taggers`) | 아니오 | `false` |
 | `use_taggers` | 특정 태거만 활성화 (`--use-taggers`) | 아니오 | `` |
+| `tagger_rules` | 사용자 YAML 규칙 파일이나 디렉터리 불러오기 (`--tagger-rules`) | 아니오 | `` |
 | `include_path` | `plain` 출력에 소스 파일 경로 추가. JSON에는 항상 들어 있음 (`--include path`) | 아니오 | `false` |
 | `verbose` | 상세 출력 (`--verbose`) | 아니오 | `false` |
 | `debug` | 디버그 출력 (`-d/--debug`) | 아니오 | `false` |
@@ -69,6 +72,16 @@ jobs:
 | `no_log` | 실행 로그를 숨기고 결과만 표시 (`--no-log`) | 아니오 | `true` |
 
 **참고:**
+
+사용자 태그를 적용하는 제한된 스캔에서는 체크아웃 기준 경로를 전달합니다.
+
+~~~yaml
+with:
+  only_techs: 'python_flask'
+  tagger_rules: './security/tag-rules'
+  exclude_path: 'vendor,node_modules'
+~~~
+
 - 불리언 옵션은 문자열(`'true'`/`'false'`)로 넘기세요.
 - `output_file`은 워크스페이스 기준 경로입니다. 뒤 스텝에서 리포트 파일이 필요하면 지정하세요. 스텝 출력값은 지정 여부와 관계없이 채워집니다.
 - `status_codes`, `exclude_codes`, `probe`, `probe_via`는 `url`이 있어야 합니다. 없으면 스캔이 에러로 멈춥니다.
