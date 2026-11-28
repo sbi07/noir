@@ -1,0 +1,23 @@
+key: support
+name: Support Tagger
+summary: Identifies customer contact, inquiry and support ticket endpoints
+order: 420
+tag:
+  tagger: Support
+  description: Customer support endpoint; review unauthorized access to inquiries and stored XSS in user-submitted messages.
+match:
+  any:
+    - path_segment: [contact, inquiry, inquiries, qna, support, helpdesk]
+    - all:
+        - path_segment: [ticket, tickets]
+        - not:
+            path_segment: [event, events, flight, flights, cinema, concert, concerts]
+examples:
+  match:
+    - { method: POST, url: /contact }
+    - { url: /api/inquiries/42 }
+    - { url: /support/tickets/42 }
+  no_match:
+    - { url: /contacts }
+    - { url: /events/42/tickets }
+    - { url: /api/users }
