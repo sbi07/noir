@@ -1,0 +1,22 @@
+key: calendar
+name: Calendar Tagger
+summary: Identifies calendar and personal schedule endpoints
+order: 470
+tag:
+  tagger: Calendar
+  description: Calendar endpoint; review access to other users' events and leakage of subscription tokens.
+match:
+  all:
+    - protocol: http
+    - path_segment: [calendar, calendars, schedule, schedules]
+    - not:
+        path_segment: [cron, job, jobs, shipment, shipments, delivery, deliveries]
+examples:
+  match:
+    - { url: /rest/calendars }
+    - { url: /v2/schedules }
+    - { method: POST, url: /calendar/events }
+  no_match:
+    - { url: /jobs/schedule }
+    - { url: /shipping/delivery/schedule }
+    - { url: /api/users }
