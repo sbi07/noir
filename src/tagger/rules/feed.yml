@@ -1,0 +1,23 @@
+key: feed
+name: Feed Tagger
+summary: Identifies RSS, Atom and activity feed endpoints
+order: 460
+tag:
+  tagger: Feed
+  description: Feed endpoint; review disclosure of private items and protection of personal feed tokens.
+match:
+  all:
+    - protocol: http
+    - path_segment: [feed, feeds, rss, atom, timeline]
+    - not:
+        path_extension: [css, js, mjs, map, png, jpg, jpeg, gif, svg, ico, webp,
+                         woff, woff2, ttf, otf, eot]
+examples:
+  match:
+    - { url: /feed }
+    - { url: /rss.xml }
+    - { url: /users/42/timeline }
+  no_match:
+    - { url: /atomic/updates }
+    - { url: /static/feed.js }
+    - { url: /api/users }
