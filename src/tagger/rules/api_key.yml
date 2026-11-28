@@ -1,0 +1,20 @@
+key: api_key
+name: API Key Tagger
+summary: Identifies API key management endpoints
+order: 500
+tag:
+  tagger: API Key
+  description: API key management endpoint; review key disclosure, revocation and access to another user's keys.
+match:
+  any:
+    - path_segment: [apikey, apikeys]
+    - url_contains: [/api-key, /api_key]
+examples:
+  match:
+    - { url: /api-keys }
+    - { url: /apikeys }
+    - { method: DELETE, url: "/users/{id}/api_keys/42" }
+  no_match:
+    - { url: /caches/42/keys }
+    - { url: /.well-known/jwks.json }
+    - { url: /api/users }
