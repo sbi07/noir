@@ -92,6 +92,13 @@ def update_record():
     page = request.args['page'] if record['name'] else None
     return jsonify(record)
 
+@app.route('/webhook', methods=['POST'])
+def webhook():
+    data = json.loads(request.get_data())
+    secret = data['secret']
+    order_id = data['orderId']
+    return jsonify({'received': bool(secret and order_id)})
+
 @app.route('/search', methods=['QUERY'])
 def search_record():
     # RFC 10008 HTTP QUERY: a safe, idempotent request that carries its
