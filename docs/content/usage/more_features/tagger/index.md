@@ -58,7 +58,7 @@ noir scan <BASE_PATH> --tagger-rules ./team-rules
 noir list taggers --tagger-rules ./team-rules   # check the rules and their examples without scanning
 ```
 
-To load the rules on every scan, set `tagger_rules_path` in the config file. If a rule file is malformed, or its `key` is already taken by another tagger, the scan stops before it starts and the error names the file. If an `examples` entry doesn't behave as stated, noir prints a warning. The [rule format](https://github.com/owasp-noir/noir/blob/main/src/tagger/rules/README.md) lists every condition. Several built-in taggers (`admin`, `payment`, `soap`, `cors`, `websocket`, `webhook`, `crypto`) use the same format.
+To load the rules on every scan, set `tagger_rules_path` in the config file. If a rule file is malformed, or its `key` is already taken by another tagger, the scan stops before it starts and the error names the file. If an `examples` entry doesn't behave as stated, noir prints a warning. The [rule format](https://github.com/owasp-noir/noir/blob/main/src/tagger/rules/README.md) lists every condition. The built-in YAML rules are `admin`, `bulk`, `cors`, `cron`, `crypto`, `export`, `identity_verification`, `llm`, `login`, `messaging`, `payment`, `promotion`, `proxy`, `rpc`, `soap`, `webhook`, and `websocket`.
 
 ## Output
 
@@ -108,10 +108,10 @@ Run `noir list taggers` for the current list.
 | Category | Taggers | What they tag |
 |---|---|---|
 | Parameter vulnerability classes | `hunt` | Parameters whose names match known risky patterns (`sqli`, `ssrf`, `idor`, `file-inclusion`, `command-injection`, …) |
-| Protocol / interface | `graphql`, `soap`, `websocket`, `mcp`, `cors` | Endpoints that use that protocol or interface |
+| Protocol / interface | `graphql`, `soap`, `websocket`, `mcp`, `cors`, `rpc` | Endpoints that use that protocol or interface. `rpc` describes an interface style rather than a business purpose |
 | Authentication & tokens | `oauth`, `jwt` | OAuth and JWT authentication endpoints |
 | Framework-aware auth | `django_auth`, `flask_auth`, `fastapi_auth`, `python_misc_auth`, `spring_auth`, `jaxrs_auth`, `quarkus_auth`, `micronaut_auth`, `java_misc_auth`, `ktor_auth`, `scala_auth`, `express_auth`, `nestjs_auth`, `hono_auth`, `nextjs_auth`, `adonisjs_auth`, `medusa_auth`, `socketio_auth`, `js_misc_auth`, `go_auth`, `rust_auth`, `ruby_auth`, `php_auth`, `aspnet_auth`, `fastendpoints_auth`, `elixir_auth`, `swift_auth`, `crystal_auth`, `perl_auth` | Endpoints that require login, with `auth`. `nestjs_auth` and `ruby_auth` also add `authz` when a role or policy check guards the route |
-| Endpoint purpose | `pii`, `admin`, `payment`, `webhook`, `crypto`, `debug`, `api_docs`, `account_recovery`, `file_upload` | What an endpoint is for (see below) |
+| Endpoint purpose | `pii`, `admin`, `payment`, `webhook`, `crypto`, `debug`, `api_docs`, `account_recovery`, `file_upload`, `login`, `export`, `bulk`, `proxy`, `promotion`, `messaging`, `identity_verification`, `llm`, `cron` | What an endpoint is for (see below) |
 | Framework protections and risks | `rails_security`, `spring_security`, `rust_security`, `go_security` | Security controls, and disabled secure defaults (see below) |
 
 ### Endpoint purpose
@@ -129,6 +129,15 @@ These tags say what an endpoint is for, so reviewers can start with the high-sta
 | `api_docs` | API documentation and schema endpoints (Swagger, OpenAPI, GraphiQL, ReDoc, WSDL) | They show the whole API and are often left without auth |
 | `account_recovery` | Password reset/change, email change, MFA/OTP, and verification endpoints, where account takeover usually happens | Reset-token leaks, host-header injection in reset links, account enumeration, and missing rate limits |
 | `file_upload` | File upload endpoints | Unrestricted upload, path traversal, and malicious file handling |
+| `login` | Sign-in, sign-up and sign-out endpoints | Brute force, account enumeration and logout CSRF |
+| `export` | Data export and download endpoints | Bulk data disclosure and authorization |
+| `bulk` | Batch operation endpoints | Limits, authorization and unintended mass changes |
+| `proxy` | Server-side URL fetch and forwarding endpoints | SSRF and credential forwarding |
+| `promotion` | Coupon, point, reward and gift card endpoints | Reuse, balance races and tampered amounts |
+| `messaging` | Outbound SMS and chat message endpoints | Unauthorized sends and message abuse |
+| `identity_verification` | Identity proofing and verification endpoints | Bypass and sensitive identifier exposure |
+| `llm` | LLM API endpoints | Prompt injection, data leakage and resource abuse |
+| `cron` | Scheduled job trigger endpoints | Unauthorized or repeated job execution |
 
 ### Framework protections and risks
 

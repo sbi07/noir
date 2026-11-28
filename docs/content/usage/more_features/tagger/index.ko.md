@@ -58,7 +58,7 @@ noir scan <BASE_PATH> --tagger-rules ./team-rules
 noir list taggers --tagger-rules ./team-rules   # 스캔 없이 규칙과 examples만 확인
 ```
 
-매번 불러오려면 설정 파일에 `tagger_rules_path`를 지정하세요. 규칙 파일 형식이 잘못됐거나 `key`가 다른 태거와 겹치면 스캔이 시작되기 전에 파일 이름과 함께 멈춥니다. `examples`가 적힌 대로 동작하지 않으면 경고를 출력합니다. 조건 전체는 [규칙 형식](https://github.com/owasp-noir/noir/blob/main/src/tagger/rules/README.md)에 있습니다. 내장 태거 중 `admin`, `payment`, `soap`, `cors`, `websocket`, `webhook`, `crypto`도 같은 형식을 씁니다.
+매번 불러오려면 설정 파일에 `tagger_rules_path`를 지정하세요. 규칙 파일 형식이 잘못됐거나 `key`가 다른 태거와 겹치면 스캔이 시작되기 전에 파일 이름과 함께 멈춥니다. `examples`가 적힌 대로 동작하지 않으면 경고를 출력합니다. 조건 전체는 [규칙 형식](https://github.com/owasp-noir/noir/blob/main/src/tagger/rules/README.md)에 있습니다. 내장 YAML 규칙은 `admin`, `bulk`, `cors`, `cron`, `crypto`, `export`, `identity_verification`, `llm`, `login`, `messaging`, `payment`, `promotion`, `proxy`, `rpc`, `soap`, `webhook`, `websocket`입니다.
 
 ## 출력
 
@@ -108,10 +108,10 @@ noir list taggers --tagger-rules ./team-rules   # 스캔 없이 규칙과 exampl
 | 분류 | 태거 | 태그를 붙이는 대상 |
 |---|---|---|
 | 파라미터 취약점 클래스 | `hunt` | 이름이 알려진 위험 패턴과 맞는 파라미터(`sqli`, `ssrf`, `idor`, `file-inclusion`, `command-injection` 등) |
-| 프로토콜 / 인터페이스 | `graphql`, `soap`, `websocket`, `mcp`, `cors` | 해당 프로토콜이나 인터페이스를 쓰는 엔드포인트 |
+| 프로토콜 / 인터페이스 | `graphql`, `soap`, `websocket`, `mcp`, `cors`, `rpc` | 해당 프로토콜이나 인터페이스를 쓰는 엔드포인트. `rpc`는 비즈니스 용도가 아니라 인터페이스 형태입니다 |
 | 인증 & 토큰 | `oauth`, `jwt` | OAuth와 JWT 인증 엔드포인트 |
 | 프레임워크별 인증 | `django_auth`, `flask_auth`, `fastapi_auth`, `python_misc_auth`, `spring_auth`, `jaxrs_auth`, `quarkus_auth`, `micronaut_auth`, `java_misc_auth`, `ktor_auth`, `scala_auth`, `express_auth`, `nestjs_auth`, `hono_auth`, `nextjs_auth`, `adonisjs_auth`, `medusa_auth`, `socketio_auth`, `js_misc_auth`, `go_auth`, `rust_auth`, `ruby_auth`, `php_auth`, `aspnet_auth`, `fastendpoints_auth`, `elixir_auth`, `swift_auth`, `crystal_auth`, `perl_auth` | 로그인이 필요한 엔드포인트에 `auth` 태그. `nestjs_auth`와 `ruby_auth`는 역할이나 정책 검사가 걸린 라우트에 `authz`도 붙입니다 |
-| 엔드포인트 용도 | `pii`, `admin`, `payment`, `webhook`, `crypto`, `debug`, `api_docs`, `account_recovery`, `file_upload` | 엔드포인트의 용도(아래 참고) |
+| 엔드포인트 용도 | `pii`, `admin`, `payment`, `webhook`, `crypto`, `debug`, `api_docs`, `account_recovery`, `file_upload`, `login`, `export`, `bulk`, `proxy`, `promotion`, `messaging`, `identity_verification`, `llm`, `cron` | 엔드포인트의 용도(아래 참고) |
 | 프레임워크 보호 장치와 위험 | `rails_security`, `spring_security`, `rust_security`, `go_security` | 보안 설정과, 꺼진 안전한 기본값(아래 참고) |
 
 ### 엔드포인트 용도
@@ -129,6 +129,15 @@ noir list taggers --tagger-rules ./team-rules   # 스캔 없이 규칙과 exampl
 | `api_docs` | API 문서/스키마 엔드포인트(Swagger, OpenAPI, GraphiQL, ReDoc, WSDL) | API 전체를 보여 주고, 인증 없이 열려 있는 경우가 많습니다 |
 | `account_recovery` | 비밀번호 재설정/변경, 이메일 변경, MFA/OTP, 본인 확인 엔드포인트. 계정 탈취가 주로 일어나는 곳입니다 | 리셋 토큰 유출, 재설정 링크의 host-header 인젝션, 계정 열거, 레이트 리밋 부재 |
 | `file_upload` | 파일 업로드 엔드포인트 | 무제한 업로드, 경로 탐색, 악성 파일 처리 |
+| `login` | 로그인·가입·로그아웃 엔드포인트 | 무차별 대입, 계정 열거, 로그아웃 CSRF |
+| `export` | 데이터 내보내기·다운로드 엔드포인트 | 대량 데이터 노출과 접근 권한 |
+| `bulk` | 일괄 작업 엔드포인트 | 처리량 제한, 권한, 의도치 않은 대량 변경 |
+| `proxy` | 서버 측 URL 가져오기·전달 엔드포인트 | SSRF와 자격 증명 전달 |
+| `promotion` | 쿠폰·포인트·리워드·기프트카드 엔드포인트 | 재사용, 잔액 경쟁 상태, 금액 조작 |
+| `messaging` | SMS·채팅 메시지 발송 엔드포인트 | 무단 발송과 메시지 악용 |
+| `identity_verification` | 본인 확인·인증 엔드포인트 | 인증 우회와 민감 식별자 노출 |
+| `llm` | LLM API 엔드포인트 | 프롬프트 인젝션, 데이터 유출, 자원 남용 |
+| `cron` | 예약 작업 실행 엔드포인트 | 무단 실행과 반복 실행 |
 
 ### 프레임워크 보호 장치와 위험
 

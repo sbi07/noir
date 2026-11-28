@@ -111,9 +111,9 @@ template = "landing"
     <article class="cell cell-e" data-reveal style="--reveal-delay: 140ms">
       <div class="cell-body">
         <h3>Semantic tags</h3>
-        <p>Seventeen taggers annotate endpoints with the properties that decide where you look first.</p>
+        <p>Twenty-seven taggers annotate endpoints with the properties that decide where you look first.</p>
         <div class="tag-cloud">
-          <code>cors</code><code>jwt</code><code>oauth</code><code>graphql</code><code>pii</code><code>payment</code><code>file_upload</code><code>webhook</code><code>websocket</code><code>soap</code><code>crypto</code><code>debug</code><code>admin</code><code>account_recovery</code><code>api_docs</code><code>hunt</code><code>mcp</code>
+          <code>cors</code><code>jwt</code><code>oauth</code><code>graphql</code><code>pii</code><code>payment</code><code>file_upload</code><code>webhook</code><code>websocket</code><code>soap</code><code>crypto</code><code>debug</code><code>admin</code><code>account_recovery</code><code>api_docs</code><code>hunt</code><code>mcp</code><code>login</code><code>export</code><code>bulk</code><code>rpc</code><code>proxy</code><code>promotion</code><code>messaging</code><code>identity_verification</code><code>llm</code><code>cron</code>
         </div>
       </div>
     </article>
