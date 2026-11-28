@@ -1,0 +1,21 @@
+key: address
+name: Address Tagger
+summary: Identifies postal and delivery address endpoints
+order: 530
+tag:
+  tagger: Address
+  description: Postal address endpoint; review disclosure or tampering of another user's delivery address.
+match:
+  all:
+    - path_segment: [address, addresses, zipcode, postcodes, postcode, juso]
+    - not:
+        path_segment: [wallet, wallets, ip, ipv4, ipv6]
+examples:
+  match:
+    - { url: /address }
+    - { method: PATCH, url: /shipping/address }
+    - { url: /zipcode }
+  no_match:
+    - { url: /wallet/address }
+    - { url: /ip/address }
+    - { url: /api/users }
