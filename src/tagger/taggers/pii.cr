@@ -29,6 +29,9 @@ class PiiTagger < Tagger
     # Korean resident registration number (jumin-deungnok-beonho) and the
     # alien registration number issued to foreign residents.
     "rrn", "rrn_no", "rrn_number", "jumin", "juminno", "juminbunho",
+    # Korean business and corporate registration numbers.
+    "saupja_regist_no", "jurirno", "business_registration_number",
+    "business_registration_no", "biz_no",
   }
 
   # Single, unambiguous tokens. Matched anywhere in a (normalized) param
@@ -36,7 +39,7 @@ class PiiTagger < Tagger
   # `applicantPassport` are caught without enumerating every prefix.
   STRONG_TOKENS = Set{
     "ssn", "cvv", "cvc", "cvv2", "iban", "passport", "dob",
-    "aadhaar", "aadhar", "juminno", "juminbunho",
+    "aadhaar", "aadhar", "juminno", "juminbunho", "jurirno",
   }
 
   # Identifiers that are only unambiguous as a run of tokens. Matched as
@@ -53,6 +56,8 @@ class PiiTagger < Tagger
     "alien_reg_no",
     "foreigner_registration_number", "foreigner_registration_no", "foreigner_registration_num",
     "foreign_registration_number", "foreign_registration_no",
+    "saupja_regist_no", "business_registration_number",
+    "business_registration_no", "biz_no",
   ]
 
   # Weaker individually (a single one shows up in countless benign

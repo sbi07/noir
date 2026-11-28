@@ -186,8 +186,9 @@ describe "PiiTagger" do
       # are not identity numbers.
       [
         "juminCenterId", "jumin_center_name", "residentCount", "resident_name",
-        "registrationNumber", "vehicle_registration_number", "businessRegistrationNo",
+        "registrationNumber", "vehicle_registration_number", "businessRegistrationDate",
         "alienCount", "foreignerType", "rrnSetId", "error_rrn_code", "corrn",
+        "businessId", "bizType", "brnFlag",
       ].each do |name|
         endpoint = Endpoint.new("/api/items", "POST", [
           Param.new(name, "", "json"),
@@ -196,6 +197,23 @@ describe "PiiTagger" do
         tagger.perform([endpoint])
 
         endpoint.tags.size.should eq(0), "expected #{name} not to be tagged"
+      end
+    end
+
+    it "tags Korean business and corporate registration number parameters" do
+      tagger = PiiTagger.new(default_tagger_options)
+
+      [
+        "saupjaRegistNo", "jurirno", "businessRegistrationNumber",
+        "businessRegistrationNo", "bizNo", "companyBizNo", "ownerJurirno",
+      ].each do |name|
+        endpoint = Endpoint.new("/api/companies", "POST", [
+          Param.new(name, "", "json"),
+        ])
+
+        tagger.perform([endpoint])
+
+        endpoint.tags.map(&.name).should eq(["pii"]), "expected #{name} to be tagged"
       end
     end
   end
