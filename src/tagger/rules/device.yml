@@ -1,0 +1,24 @@
+key: device
+name: Device Tagger
+summary: Identifies device and push token registration endpoints
+order: 630
+tag:
+  tagger: Device
+  description: Device endpoint; review registration to another account and exposure of registered devices or push tokens.
+match:
+  any:
+    - path_segment: [device, devices, fcm, apns]
+    - all:
+        - path_segment: push
+        - path_segment: token
+    - param:
+        name: [device_token, fcm_token, apns_token, push_token]
+examples:
+  match:
+    - { method: POST, url: /devices/register }
+    - { method: POST, url: /push/token }
+    - { method: POST, url: /v1/fcm/token }
+  no_match:
+    - { method: POST, url: /repos/push }
+    - { url: /api/users }
+    - { url: /devicesome }
