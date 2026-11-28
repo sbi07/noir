@@ -1,0 +1,29 @@
+# Team, organization and workspace boundaries may expose cross-tenant data.
+key: tenant
+name: Tenant Tagger
+summary: Identifies team, organization and workspace endpoints
+order: 410
+tag:
+  tagger: Tenant
+  description: Multi-tenant resource endpoint; review cross-organization access and member or role changes.
+match:
+  any:
+    - path_segment: [tenant, tenants, organization, organizations, org, orgs,
+                     workspace, workspaces]
+    # Team also names sports teams; player and roster data is not a tenant.
+    - all:
+        - path_segment: [team, teams]
+        - not:
+            path_segment: [player, players, roster, rosters, match, matches,
+                           league, leagues, score, scores]
+examples:
+  match:
+    - { url: /tenant }
+    - { url: /teams }
+    - { method: POST, url: /organizations/42/members }
+    - { url: /workspaces/42/settings }
+  no_match:
+    - { url: /organic/products }
+    - { url: /teams/42/players }
+    - { url: /invite }
+    - { url: /api/users }
