@@ -1,0 +1,25 @@
+key: notification
+name: Notification Tagger
+summary: Identifies push and in-app notification endpoints
+order: 690
+tag:
+  tagger: Notification
+  description: Notification endpoint; review access to another user's inbox and authorization to send push messages.
+match:
+  any:
+    - path_segment: [notify, notification, notifications]
+    - all:
+        - path_segment: push
+        - not:
+            path_segment: [git, repo, repos, repository, repositories]
+    - param:
+        name: [fcm_token, device_token, push_token]
+examples:
+  match:
+    - { url: /preferences/notifications }
+    - { url: /notify }
+    - { method: POST, url: /push/send }
+  no_match:
+    - { method: POST, url: /repos/push }
+    - { url: /notificationary }
+    - { url: /api/users }
