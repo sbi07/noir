@@ -1,0 +1,23 @@
+key: cache
+name: Cache Tagger
+summary: Identifies cache lookup, purge and flush endpoints
+order: 440
+tag:
+  tagger: Cache
+  description: Cache endpoint; review purge authorization, resource exhaustion and exposure of other users' cached data.
+match:
+  all:
+    - protocol: http
+    - path_segment: [cache, caches, purge, flush, invalidate]
+    - not:
+        path_extension: [css, js, mjs, map, png, jpg, jpeg, gif, svg, ico, webp,
+                         woff, woff2, ttf, otf, eot]
+examples:
+  match:
+    - { url: /caches }
+    - { method: POST, url: /admin/cache/purge }
+    - { method: POST, url: /purge }
+  no_match:
+    - { url: /cache/img.png }
+    - { url: /api/users }
+    - { url: /cache, protocol: cli }
