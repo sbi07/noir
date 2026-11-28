@@ -1,0 +1,23 @@
+key: share
+name: Share Tagger
+summary: Identifies endpoints that create or open shared links
+order: 450
+tag:
+  tagger: Share
+  description: Shared-link endpoint; review token entropy, expiry, revocation and access scope.
+match:
+  all:
+    - protocol: http
+    - path_segment: [share, shares, shared, sharing]
+    - not:
+        path_extension: [css, js, mjs, map, png, jpg, jpeg, gif, svg, ico, webp,
+                         woff, woff2, ttf, otf, eot]
+examples:
+  match:
+    - { url: /shared }
+    - { method: POST, url: /files/42/share }
+    - { url: /shares/abc123 }
+  no_match:
+    - { url: /shared/assets/app.css }
+    - { url: /shareholder }
+    - { url: /api/users }
