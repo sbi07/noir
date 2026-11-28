@@ -1,0 +1,19 @@
+key: reservation
+name: Reservation Tagger
+summary: Identifies booking and reservation endpoints
+order: 550
+tag:
+  tagger: Reservation
+  description: Reservation endpoint; review concurrent bookings and unauthorized access to or cancellation of another user's booking.
+match:
+  path_segment: [reservation, reservations, booking, bookings,
+                 appointment, appointments, reserve]
+examples:
+  match:
+    - { url: /reservation }
+    - { url: "/bookings/{id}" }
+    - { method: POST, url: /appointments }
+  no_match:
+    - { url: /reserved-words }
+    - { url: /api/books }
+    - { url: /api/users }
