@@ -1,0 +1,21 @@
+key: approval
+name: Approval Tagger
+summary: Identifies approval and rejection workflow endpoints
+order: 610
+tag:
+  tagger: Approval
+  description: Approval workflow endpoint; review skipped steps and self-approval of a user's own request.
+match:
+  all:
+    - path_segment: [approval, approvals, approve, reject]
+    - not:
+        path_segment: [payment, payments, checkout, kakaopay]
+examples:
+  match:
+    - { method: POST, url: /approve }
+    - { method: POST, url: "/approval/{id}/reject" }
+    - { url: /approvals }
+  no_match:
+    - { method: POST, url: /payments/approve }
+    - { url: /approved-products }
+    - { url: /api/users }
