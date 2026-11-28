@@ -1,0 +1,21 @@
+key: image
+name: Image Tagger
+summary: Identifies image resizing, cropping and thumbnail endpoints
+order: 570
+tag:
+  tagger: Image
+  description: Image transformation endpoint; review oversized dimensions and SSRF through remote image sources.
+match:
+  all:
+    - path_segment: [thumbnail, thumbnails, thumb, resize, crop]
+    - not:
+        path_extension: [css, js, mjs, map, png, jpg, jpeg, gif, svg, ico, webp]
+examples:
+  match:
+    - { url: /thumbnail }
+    - { method: POST, url: /images/resize }
+    - { url: /photos/42/crop }
+  no_match:
+    - { url: /images/thumbnail.png }
+    - { url: /thumbprint }
+    - { url: /api/users }
