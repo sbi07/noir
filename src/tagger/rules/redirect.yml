@@ -1,0 +1,20 @@
+key: redirect
+name: Redirect Tagger
+summary: Identifies URL forwarding and redirect endpoints
+order: 560
+tag:
+  tagger: Redirect
+  description: Redirect endpoint; review whether a user-controlled destination permits an open redirect.
+match:
+  all:
+    - protocol: http
+    - path_segment: [redirect, redirects, goto]
+examples:
+  match:
+    - { url: /redirect }
+    - { url: /goto }
+    - { method: POST, url: /api/redirects }
+  no_match:
+    - { url: /oauth/callback, params: [{ name: redirect_uri }] }
+    - { url: /redirect, protocol: cli }
+    - { url: /api/users }
